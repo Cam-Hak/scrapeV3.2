@@ -70,9 +70,11 @@ def _drop_repeats(lines):
 
 def _drop_head(lines, headline, date):
     key = _norm(headline)
-    for i, line in enumerate(lines[:6]):
-        if _norm(line) == key:
-            lines = lines[i + 1:]
+    for i in range(min(6, len(lines))):
+        # a <br> inside the page's title splits it over two lines
+        n = 1 if _norm(lines[i]) == key else 2
+        if _norm("".join(lines[i:i + n])) == key:
+            lines = lines[i + n:]
             break
     # a page can print its title twice, as a heading and again as a summary line
     while lines and _norm(lines[0]) == key:

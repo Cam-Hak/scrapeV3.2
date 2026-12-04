@@ -118,6 +118,14 @@ def test_a_title_printed_twice_is_only_dropped_once_from_the_body():
     assert body == "It is a privilege to be here today."
 
 
+def test_a_title_split_over_two_lines_is_dropped_from_the_body():
+    text = ("24 November 2026\n\nSuzuki’s First Maruti 800 Sold to a Customer Receives\n\n"
+            "the FIVA World Vehicle Heritage Award\n\nThe first Maruti 800 sold to a customer.")
+    headline = "Suzuki’s First Maruti 800 Sold to a Customer Receives the FIVA World Vehicle Heritage Award"
+    body, _ = clean(text, headline, date(2026, 11, 24))
+    assert body == "The first Maruti 800 sold to a customer."
+
+
 def test_a_body_that_merely_repeats_a_word_from_the_title_is_kept():
     text = "A speech to the congress\n\nThe congress met on Tuesday to debate the bill."
     body, _ = clean(text, "A speech to the congress", WHEN)
