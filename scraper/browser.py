@@ -1,6 +1,7 @@
 import re
 import sys
 import time
+from html import escape
 
 from seleniumbase import sb_cdp
 
@@ -12,6 +13,9 @@ CHALLENGE = "cdn-cgi/challenge-platform"
 # a form with a Turnstile box carries the marker too, on a page that has already loaded,
 # so only Cloudflare's own interstitial counts as a challenge
 INTERSTITIAL = re.compile(r"<title[^>]*>\s*(just a moment|attention required)", re.I)
+NOSCRIPT = re.compile(r"<noscript\b.*?</noscript>", re.I | re.S)
+BASE = re.compile(r"<base\b[^>]*\bhref", re.I)
+HEAD = re.compile(r"<head\b[^>]*>", re.I)
 SETTLE = 2
 CHALLENGE_WAIT = 30
 POLL = 0.3
@@ -84,7 +88,13 @@ class Browser:
         self._settle(patient)
         if self._past_challenge():
             self._settle(patient)  # the interstitial settled, the real page has not
-        return self.sb.get_html()
+        # scripts always run here, so noscript is never shown; a broken one can swallow the page
+        html = NOSCRIPT.sub("", self.sb.get_html())
+        if BASE.search(html):
+            return html
+        # a redirected page's relative links are relative to where it landed, not the address asked for
+        base = '<base href="%s">' % escape(self.sb.get_current_url())
+        return HEAD.sub(lambda m: m.group(0) + base, html, count=1)
 
     def _settle(self, patient=False):
         # a quiet run only proves the page finished if it outlasts the page's own pauses

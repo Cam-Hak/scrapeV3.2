@@ -2,8 +2,8 @@ from datetime import date, datetime, timedelta
 
 from bs4 import BeautifulSoup
 
-from scraper.parse import (_article_text, _date, _dateline, _parse_date, _relative, _site,
-                           find_items, find_links, first_pdf)
+from scraper.parse import (_article_text, _date, _dateline, _is_blob, _page_paragraphs,
+                           _parse_date, _relative, _site, find_items, find_links, first_pdf)
 from scraper.keywords import load
 from scraper.recipe import Recipe
 
@@ -252,6 +252,89 @@ def test_a_civic_cookie_control_panel_is_dropped_too():
     page = CONSENT_PAGE.replace('<div id="cookiescript_injected_wrapper">',
                                 '<div id="ccc"><p>This site uses cookies and similar technologies.</p>')
     assert "similar technologies" not in _article_text(page)
+
+
+SENTENCE = "The base hosted a holiday meal for Airmen and Guardians stationed far from home this year."
+
+
+def test_one_long_paragraph_holding_most_of_the_words_is_a_blob():
+    assert _is_blob("Short kicker\n\n" + " ".join([SENTENCE] * 12))
+    assert not _is_blob("\n\n".join([SENTENCE] * 12))
+    # a short release of one real paragraph is not long enough to count
+    assert not _is_blob(SENTENCE)
+
+
+# wpafb.af.mil: a bold dateline before the lead, bold subheads, and an image box between paragraphs
+BASE_PAGE = """<html><body><section class="article-detail-content">
+<div class="meta"><ul><li>Published Dec. 1, 2026</li></ul></div>
+<strong class="article-detail-dateline">WRIGHT-PATTERSON AIR FORCE BASE, Oh. -- </strong><p>%s</p>
+<div class="media-inline"><p>A photo caption about the meal service.</p></div>
+<b>Serving the meal</b>
+<p>%s</p><p>%s</p></section></body></html>""" % (SENTENCE, SENTENCE, SENTENCE)
+
+
+def test_a_blob_is_rebuilt_from_the_page_s_own_paragraphs():
+    assert _page_paragraphs(BASE_PAGE) == [
+        "WRIGHT-PATTERSON AIR FORCE BASE, Oh. -- " + SENTENCE,
+        "Serving the meal", SENTENCE, SENTENCE]
+
+
+def test_relative_links_follow_the_page_s_base_tag():
+    # rcgp.org.uk: the listing address redirects to /news, and the browser marks where it landed
+    page = ('<html><head><base href="https://www.rcgp.org.uk/news"></head><body>'
+            '<div class="card-news"><a class="card-link" href="News/RCGP-comments">RCGP comments</a></div>'
+            '</body></html>')
+    recipe = Recipe("a.card-link", "/News/", "a.card-link", "", item_selector="div.card-news")
+    url = "https://www.rcgp.org.uk/about-us/news/"
+    assert [i["url"] for i in find_items(page, url, recipe)] == ["https://www.rcgp.org.uk/News/RCGP-comments"]
+    assert find_links(page, url, recipe) == ["https://www.rcgp.org.uk/News/RCGP-comments"]
+
+
+def test_a_site_menu_s_blurbs_stay_out_of_the_body():
+    # eisneramper.com: dropdown blurbs in the header <nav> outweighed a short release
+    blurbs = "".join("<li><div class='cta'><p>%s</p></div></li>" % SENTENCE for _ in range(12))
+    page = ("<html><body><header><nav><ul>%s</ul></nav></header><div class='content'>"
+            "<h1>Named a top workplace</h1><ul><li>Published</li><li>Dec 1, 2026</li></ul>"
+            "<p>The firm was named one of the best places to work in San Diego this year.</p>"
+            "</div></body></html>" % blurbs)
+    text = _article_text(page)
+    assert "best places to work" in text
+    assert SENTENCE not in text
+
+
+def lines_of(text):
+    return [line.strip() for line in text.split("\n") if line.strip()]
+
+
+def test_blank_lines_trafilatura_keeps_split_a_blob(monkeypatch):
+    # nrl.navy.mil: <br> breaks come out of trafilatura as blank lines inside one div
+    inner = ('<html><body><h1>Holiday meal</h1><div class="body">Washington – <span>%s</span>\n\n'
+             '<span>%s %s</span>\n\nContact <a href="mailto:pao@x.mil">pao@x.mil</a>.</div>'
+             '<p>Jane Doe<br/>Public Affairs</p></body></html>'
+             % (" ".join([SENTENCE] * 9), SENTENCE, SENTENCE))
+    monkeypatch.setattr("scraper.parse._main_html", lambda html, prune=(): inner)
+    assert lines_of(_article_text("<html></html>")) == [
+        "# Holiday meal", "Washington – " + " ".join([SENTENCE] * 9), SENTENCE + " " + SENTENCE,
+        "Contact pao@x.mil.", "Jane Doe", "Public Affairs"]
+
+
+def test_hard_wrapped_text_is_not_split_mid_sentence(monkeypatch):
+    # single line breaks are only the page's wrapping, so they must not become paragraphs
+    words = " ".join([SENTENCE] * 12).split()
+    wrapped = "\n".join(" ".join(words[i:i + 9]) for i in range(0, len(words), 9))
+    monkeypatch.setattr("scraper.parse._main_html",
+                        lambda html, prune=(): "<html><body><div>%s</div></body></html>" % wrapped)
+    assert len(lines_of(_article_text("<html></html>"))) == 1
+
+
+def test_a_page_comment_does_not_split_a_dateline_from_its_lead():
+    page = ("<html><body><div><strong>WASHINGTON --</strong><!-- wp:paragraph --><p>%s</p>"
+            "<ul><li>Lead item<ul><li>nested</li></ul></li></ul></div></body></html>" % SENTENCE)
+    assert _page_paragraphs(page) == ["WASHINGTON -- " + SENTENCE, "Lead item nested"]
+
+
+def test_a_page_with_no_paragraphs_has_nothing_to_rebuild_from():
+    assert _page_paragraphs("<html><body><div>%s</div></body></html>" % SENTENCE) == []
 
 
 TEXT =" ".join(["The agency released its annual report on water quality today."] * 10)

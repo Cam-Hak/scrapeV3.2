@@ -5,7 +5,7 @@ import re
 
 import html2text
 import trafilatura
-from bs4 import BeautifulSoup, NavigableString
+from bs4 import BeautifulSoup, Comment, NavigableString
 from dateutil import parser as dateparser
 from dateutil.relativedelta import relativedelta
 
@@ -42,12 +42,24 @@ WIDGET_ROOTS = ("CybotCookiebotDialog", "onetrust-consent-sdk", "usercentrics-ro
                 "truste-consent-track", "qc-cmp2-container", "touchpoints-form-", "fba-",
                 "cookiescript_injected", "ccc", "cconsent")
 # a consent dialog or feedback form outweighs a short article, and trafilatura returns it instead
-WIDGET_PRUNE = ["//*[starts-with(@id, '%s')]" % root for root in WIDGET_ROOTS]
+# a site menu's dropdown blurbs can do the same, and a <nav> never holds the article
+WIDGET_PRUNE = ["//*[starts-with(@id, '%s')]" % root for root in WIDGET_ROOTS] + ["//nav"]
 CLASS_PRUNE = "//*[contains(concat(' ', normalize-space(@class), ' '), ' %s ')]"
+# a body is a blob when one paragraph this long holds this share of its words
+BLOB_WORDS = 150
+BLOB_SHARE = 0.8
+# and the page itself has this many <p> tags of real sentences to rebuild it from
+BLOB_PARAGRAPHS = 3
+PARAGRAPH_WORDS = 20
+BLANK_LINES = re.compile(r"\n\s*\n")
+# rebuilding a blob keeps these; anything else in the article, like an image box, is skipped
+BLOCK_TAGS = ("p", "h2", "h3", "h4", "h5", "h6", "blockquote")
+INLINE_TAGS = ("strong", "b", "em", "i", "span", "a")
 
 
 def find_links(html, base_url, recipe):
     soup = BeautifulSoup(html, "html.parser")
+    base_url = _base(soup, base_url)
     urls = []
     for tag in _select(soup, recipe.link_selector):
         href = tag.get("href")
@@ -71,6 +83,7 @@ def find_items(html, base_url, recipe):
         return [{"url": u, "headline": None, "date": None}
                 for u in find_links(html, base_url, recipe)]
     soup = BeautifulSoup(html, "html.parser")
+    base_url = _base(soup, base_url)
     # the model writes link_selector against the whole page, not one row
     wanted = {id(a) for a in _select(soup, recipe.link_selector)}
     items, seen = [], set()
@@ -165,6 +178,8 @@ def first_pdf(html, url, prune=(), rules=()):
     # one on another site is a source it cites, not the agency's own report
     inner = _main_html(html, prune, links=True)
     soup = BeautifulSoup(inner or "", "html.parser")
+    # trafilatura drops the <base> tag, so read it off the whole page
+    url = _base(BeautifulSoup(html, "html.parser"), url)
     for tag in soup.find_all("a", href=True):
         link = urljoin(url, tag["href"]).split("#")[0]
         if (link.startswith(("http://", "https://")) and _site(link) == _site(url)
@@ -172,6 +187,12 @@ def first_pdf(html, url, prune=(), rules=()):
                 and (not rules or any(keywords.matches(r, _near(soup, tag)) for r in rules))):
             return link
     return None
+
+
+def _base(soup, url):
+    # links resolve against a page's <base> tag when it has one, as a browser resolves them
+    tag = soup.find("base", href=True)
+    return urljoin(url, tag["href"]) if tag else url
 
 
 def _near(soup, tag, words=NEAR_WORDS):
@@ -204,6 +225,19 @@ def _article_text(html, prune=()):
     inner = _main_html(html, prune)
     if not inner:
         return None
+    text = _to_text(inner)
+    if _is_blob(text):
+        # trafilatura can keep <br> breaks as blank lines, which html2text reads as spaces
+        kept = _to_text(BLANK_LINES.sub("<br><br>", inner))
+        if not _is_blob(kept):
+            return kept
+        paragraphs = _page_paragraphs(html, prune)
+        if sum(len(p.split()) >= PARAGRAPH_WORDS for p in paragraphs) >= BLOB_PARAGRAPHS:
+            return "\n\n".join(paragraphs)
+    return text
+
+
+def _to_text(inner):
     reader = html2text.HTML2Text()
     reader.ignore_links = True
     reader.ignore_images = True
@@ -212,6 +246,47 @@ def _article_text(html, prune=()):
     # these pages wrap releases in a table, and cells render inline unless ignored
     reader.ignore_tables = True
     return MD_ESCAPE.sub(r"\1", reader.handle(inner))
+
+
+def _is_blob(text):
+    # trafilatura's fallback can pour a whole article into one paragraph
+    sizes = [len(line.split()) for line in text.split("\n")]
+    longest = max(sizes)
+    return longest >= BLOB_WORDS and longest >= BLOB_SHARE * sum(sizes)
+
+
+def _page_paragraphs(html, prune=()):
+    soup = BeautifulSoup(html, "html.parser")
+    for name in prune:
+        for node in soup.find_all(class_=name):
+            node.decompose()
+    # the article is the parent holding the most words of <p> text
+    words, parents = {}, {}
+    for p in soup.find_all("p"):
+        words[id(p.parent)] = words.get(id(p.parent), 0) + len(p.get_text(" ").split())
+        parents[id(p.parent)] = p.parent
+    if not words:
+        return []
+    paragraphs, loose = [], []
+    for node in parents[max(words, key=lambda k: words[k])].children:
+        if isinstance(node, Comment):
+            continue
+        if type(node) is NavigableString or getattr(node, "name", None) in INLINE_TAGS:
+            loose.append(node.get_text(" ") if node.name else str(node))
+            continue
+        run = " ".join(" ".join(loose).split())
+        loose = []
+        if node.name == "p" and run.endswith(("--", "—")):
+            # an AP dateline set in bold just before the lead paragraph belongs to it
+            paragraphs.append(run + " " + " ".join(node.get_text(" ").split()))
+            continue
+        paragraphs.append(run)
+        if node.name in ("ul", "ol"):
+            paragraphs.extend(" ".join(li.get_text(" ").split()) for li in node.find_all("li", recursive=False))
+        elif node.name in BLOCK_TAGS:
+            paragraphs.append(" ".join(node.get_text(" ").split()))
+    paragraphs.append(" ".join(" ".join(loose).split()))
+    return [p for p in paragraphs if p]
 
 
 def _is_document(url):

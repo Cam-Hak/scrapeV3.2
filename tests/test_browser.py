@@ -55,6 +55,9 @@ class FlakySb:
     def get_html(self):
         return "<html>ok</html>"
 
+    def get_current_url(self):
+        return "https://site.test/a"
+
     def is_element_visible(self, selector):
         return False
 
@@ -116,6 +119,9 @@ class TracingSb:
         self.reads += 1
         return WALL if self.reads <= self.challenge_reads else self.page
 
+    def get_current_url(self):
+        return "https://site.test/a"
+
     def is_element_visible(self, selector):
         return False
 
@@ -150,6 +156,29 @@ def test_a_page_whose_form_carries_a_turnstile_box_is_not_waited_on():
     b.get("https://site.test/a")
     assert settle_passes(sb.calls) == 1
     assert sb.calls.count("get_html") == 2
+
+
+def test_a_broken_noscript_block_is_cut_so_the_page_after_it_survives():
+    # verisk.com: a tracking tag with a script pasted into its src and a "</ iframe >" close
+    page = ('<html><body><noscript>\n<iframe src="x?id=<script>var i;</script>">'
+            '</ iframe >\n</noscript><h4 class="card__title"><a href="/a">A</a></h4></body></html>')
+    b = browser_on(TracingSb(challenge_reads=0, page=page))
+    html = b.get("https://site.test/a")
+    assert "noscript" not in html
+    assert '<h4 class="card__title">' in html
+
+
+def test_a_redirected_page_carries_the_address_it_landed_on():
+    # rcgp.org.uk: /about-us/news/ redirects to /news, and its relative links follow the redirect
+    sb = TracingSb(challenge_reads=0, page="<html><head><title>News</title></head><body></body></html>")
+    sb.get_current_url = lambda: "https://www.rcgp.org.uk/news"
+    html = browser_on(sb).get("https://www.rcgp.org.uk/about-us/news/")
+    assert '<head><base href="https://www.rcgp.org.uk/news"><title>' in html
+
+
+def test_a_page_s_own_base_tag_is_left_alone():
+    page = '<html><head><base href="https://cdn.site.test/"></head><body></body></html>'
+    assert browser_on(TracingSb(challenge_reads=0, page=page)).get("https://site.test/a") == page
 
 
 def test_only_cloudflare_s_own_interstitial_counts_as_a_challenge():
@@ -208,6 +237,9 @@ def test_browser_args_survive_offscreen_being_none(monkeypatch):
 
         def get_html(self):
             return "<html></html>"
+
+        def get_current_url(self):
+            return "https://site.test/a"
 
     monkeypatch.setattr(b, "OFFSCREEN", None)
     monkeypatch.setattr(b.sb_cdp, "Chrome", FakeChrome)

@@ -16,8 +16,8 @@ NOISE = re.compile(r"\s*\(Opens in a new window\)"
 DATA_BLOB = re.compile(r'^\[?\s*\{\s*"')
 MD_HEADING = re.compile(r"^#{1,6}\s+")
 MD_QUOTE = re.compile(r"^>+\s*")
-# an empty heading renders as bare hashes; exactly ### is left for ENDMARK to read
-HRULE = re.compile(r"^((\*\s*){3,}|-{3,}|_{3,}|#{1,2}|#{4,})$")
+# an empty heading renders as bare hashes, an empty list item as a bare *; exactly ### is left for ENDMARK
+HRULE = re.compile(r"^((\*\s*)+|-{3,}|_{3,}|#{1,2}|#{4,})$")
 ENDMARK = re.compile(r"^[-~_*\s]*(ends?|###|#\s+#(\s+#)?|-30-|\[ends\])[-~_*\s]*$", re.I)
 PLATFORM = r"X|Twitter|Facebook|Instagram|LinkedIn|YouTube|Threads|TikTok|Flickr"
 SOCIAL = re.compile(r"^(%s)(\s*[|/,]\s*(%s))+$" % (PLATFORM, PLATFORM), re.I)

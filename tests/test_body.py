@@ -132,6 +132,12 @@ def test_a_body_that_merely_repeats_a_word_from_the_title_is_kept():
     assert body == "The congress met on Tuesday to debate the bill."
 
 
+def test_an_empty_list_bullet_is_dropped():
+    # eisneramper.com: the share bar's empty list item renders as a lone *
+    body, _ = clean("*\n\nThe firm was named a top workplace this year.", "A top workplace", WHEN)
+    assert body == "The firm was named a top workplace this year."
+
+
 def test_an_empty_heading_between_paragraphs_is_dropped():
     text = "The parade began at noon.\n\n##\n\nA Day to Remember\n\nThe day was filled with food."
     body, _ = clean(text, "A carnival", WHEN)
