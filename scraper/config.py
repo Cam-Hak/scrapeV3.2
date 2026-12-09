@@ -48,8 +48,8 @@ LLM_MODEL = os.environ.get("SCRAPER_LLM_MODEL", "claude-haiku-4-5-20251001")
 LLM_WORKSPACE_ID = os.environ.get("SCRAPER_LLM_WORKSPACE_ID")
 
 # bumped on every push: the last number goes up by one, the date is the day of the push
-VERSION = "3.2.44"
-VERSION_DATE = "12/08/2026"
+VERSION = "3.2.45"
+VERSION_DATE = "12/09/2026"
 VERSION_LINE = "Load Version %s %s" % (VERSION, VERSION_DATE)
 
 SQLITE_PATH = "recipes.db"
