@@ -2,6 +2,7 @@
 # field: body or headline. action: skip, E, W, or blank for comment only
 # comment: blank uses the standard wording for that field, otherwise this exact text
 # whole: y when the phrase must stand as its own word. veto: cancels it, split on ~
+# phrase: a+b needs both a and b somewhere in the text
 # pdf: y to write the article's first PDF as a REPORT: line and drop this rule instead
 body,PRNewswire,skip,,,,
 body,Desarrollo Economico,skip,,,,
@@ -27,7 +28,15 @@ body,flag lowering,skip,,,,
 body,honor roll,skip,,,,U.S. News
 body,dean's list,skip,,,,
 body,All rights reserved,E,,,,
-body,letter,E,Shows letter,TNSmlt,y,
+body,letter,E,Shows letter,TNSmlt,y,available here~click here~found here~read the full~viewed here~and below~comment~nomination
+body,letter+available here,E,"Shows letter ""available here""",TNSmlt,y,
+body,letter+click here,E,"Shows letter ""click here""",TNSmlt,y,
+body,letter+found here,E,"Shows letter ""found here""",TNSmlt,y,
+body,letter+read the full,E,"Shows letter ""read the full""",TNSmlt,y,
+body,letter+viewed here,E,"Shows letter ""viewed here""",TNSmlt,y,
+body,letter+and below,E,"Shows letter ""and below""",TNSmlt,y,
+body,letter+comment,E,"Shows letter ""comment""",TNSmlt,y,
+body,letter+nomination,E,"Shows letter ""nomination""",TNSmlt,y,
 body,report,E,Shows report,TNSmrp,y,journal~journals,y
 body,albanese,E,CC: Albanese,,,
 body,sex,W,Check for proper use of sex in the body text,,,
@@ -48,7 +57,7 @@ headline,(r),W,(R) showing,,,
 headline,(tm),W,(TM) showing,,,
 headline,disaster,W,Disaster,,,
 headline,drought,W,drought,,,
-body,newsletter,,Newsletter found,,,
+body,newsletter,E,Shows newsletter,,,
 body,page could not be found,skip,,,,
 headline,In the News,W,In the News,,y,
 headline,In the Media,W,In the Media,,y,

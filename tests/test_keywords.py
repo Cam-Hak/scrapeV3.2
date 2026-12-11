@@ -103,3 +103,10 @@ def test_a_missing_file_is_not_an_error():
 
 def test_empty_text_never_matches(tmp_path):
     assert not matches(only(tmp_path, "body,report,E,,,,\n"), "")
+
+
+def test_a_plus_phrase_needs_every_part(tmp_path):
+    rule = only(tmp_path, "body,letter+click here,E,,,y,\n")
+    assert matches(rule, "Read the letter. Click here for the full text.")
+    assert not matches(rule, "Read the letter.")
+    assert not matches(rule, "Click here for the newsletter.")
