@@ -158,20 +158,15 @@ for pr, b in cur.fetchall():
 
 Check **what** it drops, not just that it drops something.
 
-### Four traps that cost the most time
+### Three traps that cost the most time
 
 - **`_norm` strips punctuation before matching.** `@battelle.org` becomes `battelleorg`,
   which also matches any line mentioning `www.battelle.org` — including real prose.
   `Office:` becomes `office`, a common word. A pattern has to stay distinctive with every
   symbol removed. A punctuation-only pattern like `###` normalizes to nothing and is
   silently ignored.
-- **Do not strip a `Media Contact` heading.** `body._split_contact` uses that heading as
-  its anchor to move a trailing block into `contact_info`. Strip it and the phone numbers
-  and emails stay in the body instead. Check `contact_info` first: if it is already NULL
-  on every article, the splitter never fires there and stripping is safe.
-- **A contact block at the top of an article stays.** `_split_contact` only takes a
-  trailing block, deliberately, so a release that opens on one keeps its body. Those need
-  `strip.csv`.
+- **Contact blocks stay in the body, wherever the release puts them.** TNS asked for this;
+  nothing fills `contact_info` any more. Do not strip a contact block or flag it as junk.
 - **A keyword can mean something else on a given site.** `honor roll` at a children's
   hospital is the U.S. News ranking, not a school list. Add a veto rather than removing
   the site, and test both directions — the good article passes, the bad one still drops.

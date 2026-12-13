@@ -2,12 +2,6 @@ import re
 
 from dateutil import parser as dateparser
 
-CONTACT = re.compile(
-    r"^(for (further|more(?! than)|media|press)\b"
-    r"|(media|press) (contact|enquiries|inquiries|queries)"
-    r"|contact:"
-    # a heading line of its own, as in "Belmont University Media Contact"
-    r"|.{0,40}(media|press) contacts?:?$)", re.I)
 FOOTNOTE = re.compile(r"^\[\d+\]")
 HEADING = re.compile(r"^(footnotes?|notes|references?|endnotes?|citations?|sources?)$", re.I)
 # cut, not a line drop: share-button text can run straight into a real sentence
@@ -42,10 +36,9 @@ def clean(text, headline, date, drop=(), boilerplate=()):
     lines = _drop_repeats(lines)
     lines = _drop_head(lines, headline, date)
     lines = _drop_footnotes(lines)
-    lines, contact = _split_contact(lines)
     lines = _drop_after_end(lines)
     lines = _drop_bare_tail(lines)
-    return "\n\n".join(lines), contact
+    return "\n\n".join(lines)
 
 
 def _norm(s):
@@ -109,14 +102,6 @@ def _drop_footnotes(lines):
     while lines and HEADING.match(lines[-1]):
         lines = lines[:-1]
     return lines
-
-
-def _split_contact(lines):
-    # this takes a trailing block, so a release that opens on one must keep its body
-    for i in range(max(1, len(lines) - 8), len(lines)):
-        if CONTACT.match(lines[i]):
-            return lines[:i], "\n".join(lines[i:])
-    return lines, None
 
 
 def _drop_bare_tail(lines):

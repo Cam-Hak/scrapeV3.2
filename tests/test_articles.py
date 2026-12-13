@@ -47,7 +47,7 @@ def test_the_predicted_filename_matches_the_one_the_insert_would_use():
     conn = FakeConn()
     headline = "Barr Applauds Trump EPA Action to Unleash American Energy"
     save_article(conn, 21459, "HR-Barr-HKY", headline, WHEN, "A body")
-    assert conn.cur.args[5] == predicted("HR-Barr-HKY", headline, WHEN)
+    assert conn.cur.args[4] == predicted("HR-Barr-HKY", headline, WHEN)
 
 
 def test_the_prediction_survives_a_headline_the_strip_rules_cut():
@@ -55,14 +55,14 @@ def test_the_prediction_survives_a_headline_the_strip_rules_cut():
     raw = "Press Release: Barr Applauds EPA Action"
     drop = ["Press Release:"]
     save_article(conn, 21459, "HR-Barr-HKY", clean_title(raw, drop), WHEN, "A body")
-    assert conn.cur.args[5] == predicted("HR-Barr-HKY", raw, WHEN, drop)
+    assert conn.cur.args[4] == predicted("HR-Barr-HKY", raw, WHEN, drop)
 
 
 def test_a_headline_over_the_column_length_still_names_the_file_from_its_tail():
     conn = FakeConn()
     headline = "x" * 400 + "the tail"
     save_article(conn, 1, "P", headline, WHEN, "A body")
-    assert conn.cur.args[5].endswith("the tail")
+    assert conn.cur.args[4].endswith("the tail")
     assert len(conn.cur.args[1]) == 255
 
 
@@ -70,33 +70,33 @@ def test_a_status_and_a_comment_reach_the_insert():
     conn = FakeConn()
     save_article(conn, 1, "P", "A headline", WHEN, "A body", status="E",
                  comment="CC `report` found")
-    assert conn.cur.args[6] == "E"
-    assert conn.cur.args[7] == "CC `report` found"
+    assert conn.cur.args[5] == "E"
+    assert conn.cur.args[6] == "CC `report` found"
 
 
 def test_the_default_status_is_unchanged_for_callers_that_pass_none():
     conn = FakeConn()
     save_article(conn, 1, "P", "A headline", WHEN, "A body")
-    assert conn.cur.args[6] == "D"
+    assert conn.cur.args[5] == "D"
 
 
 def test_a_comment_longer_than_the_column_is_cut():
     conn = FakeConn()
     save_article(conn, 1, "P", "A headline", WHEN, "A body", comment="x" * 400)
-    assert len(conn.cur.args[7]) == 255
+    assert len(conn.cur.args[6]) == 255
 
 
 def test_no_comment_writes_an_empty_string_not_null():
     conn = FakeConn()
     save_article(conn, 1, "P", "A headline", WHEN, "A body")
-    assert conn.cur.args[7] == ""
+    assert conn.cur.args[6] == ""
 
 
 def test_a_comment_is_cut_after_its_characters_are_replaced():
     conn = FakeConn()
     # unidecode turns each ellipsis into three dots, so cutting first would overrun
     save_article(conn, 1, "P", "A headline", WHEN, "A body", comment="…" * 200)
-    assert len(conn.cur.args[7]) == 255
+    assert len(conn.cur.args[6]) == 255
 
 
 def test_no_names_asks_the_database_nothing():
@@ -114,7 +114,7 @@ def test_known_filenames_come_back_as_a_set():
 def test_the_uname_reaches_the_insert():
     conn = FakeConn()
     save_article(conn, 1, "P", "A headline", WHEN, "A body", uname="jsmith")
-    assert conn.cur.args[8] == "jsmith"
+    assert conn.cur.args[7] == "jsmith"
 
 
 MARKUP = "End </td> <table>x</table> <b>bold</b> line<br/>next <5% a < b x<y"
@@ -122,10 +122,9 @@ MARKUP = "End </td> <table>x</table> <b>bold</b> line<br/>next <5% a < b x<y"
 
 def test_stored_text_cannot_break_the_coders_html():
     conn = FakeConn()
-    save_article(conn, 1, "P", MARKUP, WHEN, MARKUP, contact=MARKUP, comment=MARKUP)
-    headline, body, contact, comment = (conn.cur.args[1], conn.cur.args[3],
-                                        conn.cur.args[4].decode("latin1"), conn.cur.args[7])
-    for text in (headline, body, contact, comment):
+    save_article(conn, 1, "P", MARKUP, WHEN, MARKUP, comment=MARKUP)
+    headline, body, comment = conn.cur.args[1], conn.cur.args[3], conn.cur.args[6]
+    for text in (headline, body, comment):
         assert not re.search(r"<[A-Za-z/!?]", text)
         assert "<5%" in text and "a < b" in text
     assert body == "End  x bold linenext <5% a < b x< y"
@@ -139,4 +138,4 @@ def test_the_predicted_filename_still_matches_once_a_tag_is_cut():
     conn = FakeConn()
     headline = "Barr Applauds <em>EPA</em> Action"
     save_article(conn, 21459, "HR-Barr-HKY", headline, WHEN, "A body")
-    assert conn.cur.args[5] == predicted("HR-Barr-HKY", headline, WHEN)
+    assert conn.cur.args[4] == predicted("HR-Barr-HKY", headline, WHEN)

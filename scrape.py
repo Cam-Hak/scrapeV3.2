@@ -112,7 +112,7 @@ def scrape_site(browser, conn, a_id, url, recipe, cutoff, agency, drop, drop_tit
         for mark in markers:
             body += " (%s)" % mark
         ok, reason = articles.save_article(
-            conn, a_id, agency[0], item["headline"], item["date"], body, item["contact"],
+            conn, a_id, agency[0], item["headline"], item["date"], body,
             status, comment, agency[2], recipe.filename_chars
         )
         if ok:

@@ -16,8 +16,8 @@ TAG = re.compile(r"<[A-Za-z/!?][^<>]*>")
 TAG_START = re.compile(r"<(?=[A-Za-z/!?])")
 INSERT = (
     "INSERT INTO press_release "
-    "(a_id, headline, content_date, body_txt, contact_info, filename, status, headline2, uname) "
-    "VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)"
+    "(a_id, headline, content_date, body_txt, filename, status, headline2, uname) "
+    "VALUES (%s, %s, %s, %s, %s, %s, %s, %s)"
 )
 # quoted, as one server's column is `lead` -- a reserved word in MySQL 8
 AGENCIES = ("SELECT a_id, filename, CONVERT(`" + LEDE_COLUMN + "` USING latin1), uname, "
@@ -66,18 +66,17 @@ def clean(text):
     return TAG_START.sub("< ", TAG.sub("", unidecode(text)))
 
 
-def save_article(conn, a_id, prefix, headline, date, body, contact=None,
+def save_article(conn, a_id, prefix, headline, date, body,
                  status="D", comment="", uname=None, chars=FILENAME_CHARS):
     headline = clean(headline)
     body = clean(body)
-    contact = clean(contact).encode("latin1") if contact else None
     # cut after unidecode, which can lengthen the text it replaces
     comment = clean(comment)[:COMMENT_LIMIT] if comment else ""
     # built from the cleaned headline: the column is latin1 and the key must survive it
     name = filename(prefix, date, headline, chars)
     cur = conn.cursor()
     try:
-        cur.execute(INSERT, (a_id, headline[:255], date, body[:BODY_LIMIT], contact, name,
+        cur.execute(INSERT, (a_id, headline[:255], date, body[:BODY_LIMIT], name,
                              status, comment, uname))
         conn.commit()
         return True, None

@@ -384,7 +384,7 @@ def test_a_report_whose_pdf_is_found_carries_it_instead_of_the_report_routing(mo
     assert ("REPORT: https://site.test/files/annual-report.pdf\n\n***\n\n"
             "Original text here: https://site.test/a") in stored[3]
     assert "TNSmrp" not in stored[3]
-    assert (stored[6], stored[7]) == ("D", "")
+    assert (stored[5], stored[6]) == ("D", "")
 
 
 def test_a_report_with_no_pdf_in_the_article_keeps_the_report_routing(monkeypatch, tmp_path):
@@ -394,7 +394,7 @@ def test_a_report_with_no_pdf_in_the_article_keeps_the_report_routing(monkeypatc
     stored = conn.cur.inserts[0]
     assert "REPORT:" not in stored[3]
     assert stored[3].endswith("(TNSmrp)")
-    assert (stored[6], stored[7]) == ("E", "Shows report")
+    assert (stored[5], stored[6]) == ("E", "Shows report")
 
 
 def test_an_article_the_database_already_has_is_not_fetched():
@@ -422,7 +422,7 @@ def test_a_longer_filename_tail_tells_apart_two_releases_with_the_same_ending():
     browser = ListingBrowser([listing, article("2026-09-05")])
     run(browser, conn, recipe)
     assert [c[0] for c in browser.calls] == ["https://site.test/news", "https://site.test/b"]
-    assert conn.cur.inserts[0][5] == "$H ABC260905Outlook: Third Quarter"
+    assert conn.cur.inserts[0][4] == "$H ABC260905Outlook: Third Quarter"
 
 
 def test_listing_dates_are_reread_once_the_site_proves_to_write_the_day_first():

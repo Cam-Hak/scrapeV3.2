@@ -11,7 +11,7 @@ LEDE = re.compile(r"^TKTK.*?issued the following news release:\s*", re.S)
 FOOTER = re.compile(r"\n\s*\*\s\*\s\*\s*\nOriginal text here:.*$", re.S)
 HEAD_DATE = re.compile(r"^\s*(\d{1,2}[-/]\d{1,2}[-/]\d{2,4}|"
                        r"(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+\d{1,2})")
-LEFTOVER = ("for immediate release", "media contact", "press contact", "continue reading",
+LEFTOVER = ("for immediate release", "continue reading",
             "read more", "skip to main content", "cookie", "subscribe to our newsletter",
             "share this", "click here to", "javascript")
 SHORT_BODY = 400

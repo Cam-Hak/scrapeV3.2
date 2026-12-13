@@ -227,7 +227,6 @@ def show_sample(item, lede, link):
     log("  --- sample record ---")
     log("  headline: %s" % item["headline"][:72])
     log("  date:     %s" % item["date"])
-    log("  contact:  %s" % (item["contact"].split("\n")[0][:52] if item["contact"] else "none"))
     log("  body:     %d paragraphs, %d chars" % (len(lines), len(body)))
     for line in lines[:4]:
         log("  | %s" % line[:86])
