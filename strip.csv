@@ -2,10 +2,8 @@
 # body: drop any article line containing the text. title: cut the text out of the headline
 # prune: drop any element carrying the class before the body is read
 # separate several patterns in one column with ~
-28015,press@eqca.org,
 29288,Faculty of Arts and HumanitiesJakobi,
 27311,,STATEMENT RELEASE: 
-127,Media Contact:,
 13,,,usa-banner__content~menu_link_content
 125,,,node--view-mode-card__list
 182,,,fusion-post-cards
@@ -18,13 +16,11 @@
 *,,,cky-modal~cky-consent-container
 *,,,evo-press-release__field-evo-issues
 7945,,,visually-hidden
-7947,,,ucsc-press-inquiries-block
 7960,,,image-credit
-8023,Media Contact:,
 8064,,,alignfull
 8112,,,scrollbar-hide~bg-palouse
 8120,,,post-masthead__interior
-9452,FOR IMMEDIATE RELEASE:~MEDIA CONTACT:~jessica.myers@mail.house.gov~202.913.0126,
+9452,FOR IMMEDIATE RELEASE:,
 9877,,,cookiescript_fullreport
 8060,,,eu-cookie-compliance-banner
 9155,,,uconn-c-content
@@ -36,20 +32,17 @@
 10325,You have the potential,
 11389,,,drop-holder
 13157,Printable Version,
-13365,Media Relations~Phone:~@tnc.org,
 13794,,,page-title
 14489,Background:,
 14542,,,text-muted
 14527,,,news
 14583,,,article-list
 14570,,,region-second
-14653,Office of Communications and Marketing~Young Hall~820 Chestnut Street~Jefferson City MO,
 14767,,,List__grid
 14781,,,panel__container
 14800,Tags:,,stk-block-posts__items
 14822,,,wcc-consent-container~wcc-btn-revisit-wrapper~wcc-modal
 14919,,,header3
-14981,Media Contact~@jacl.org,
 15035,,,t-consentPrompt
 15044,Posted on,
 15253,,,expand~vl_container
@@ -60,21 +53,20 @@
 15455,,,feed__date
 15510,,,section__head
 15554,,,mega-sub-menu
-15570,,,press-release__date~press-release__contact
-15705,For immediate release~Dated:~Contacts:~@mnhs.org,
+15570,,,press-release__date
+15705,For immediate release~Dated:,
 15728,,,megadrop1~notice1~tape1
 15733,,,cky-consent-container
 15674,,,about-world-bank-wrapper~related-links-wrapper~inline-search-container
 15834,,,col-locked
-16243,,,node-contact~node-updated-date~node-topics~node-component
-16244,,,node-contact~node-updated-date~node-topics~node-component
-16268,,,node-contact~node-updated-date~node-topics~node-component
-16283,,,node-contact~node-updated-date~node-topics~node-component
-16305,,,node-contact~node-updated-date~node-topics~node-component
+16243,,,node-updated-date~node-topics~node-component
+16244,,,node-updated-date~node-topics~node-component
+16268,,,node-updated-date~node-topics~node-component
+16283,,,node-updated-date~node-topics~node-component
+16305,,,node-updated-date~node-topics~node-component
 16458,,,newsTopNewsItems
 16652,,,alert
-16795,media@nrcan-rncan.gc.ca~343-292-6096,,lnkbx~pagedetails
-17116,,,contact-info
+16795,,,lnkbx~pagedetails
 17337,,,latest-news
 17372,,,content-card
 17465,,,col-lg-4
@@ -87,10 +79,8 @@
 18342,,,productsubmenu-component
 18468,,,global-nav-dropdown~rafb-dialog-content-variant~rafb-menu-choice~social-media-sharing
 18538,More press releases,,custom-search
-18711,Media Contact:~communications@spj.org,,has-text-align-center
-18836,202-225-3861,
+18711,,,has-text-align-center
 18979,Ask me anything related to visiting Salk,,publication-information~news-insert~a11y-speak-intro-text
-19168,Contact for media:,
 19184,,,fl-row~fl-menu
 19466,All official European Union website addresses are in the europa.eu domain~Image credit:,
 18487,Immerse yourself in a world of aviation insights~Embark on a journey of continuous learning~Embark on your next aviation adventure~Join the vibrant aviation community~Join us in protecting your freedom to fly~Join our community for exclusive benefits~Share via:,
@@ -101,16 +91,11 @@
 20275,,,wcc-consent-container~wcc-modal
 20295,,,c-latest-news~c-latest-videos
 20290,GLOBAL NEWS,
-20342,media@aclutx.org,
 20444,Edgewood University is a comprehensive,
-20590,University Communications and Marketing,
 21065,If you would like to discuss becoming a client~does not establish an attorney-client relationship,
-21336,massie.press@mail.house.gov~For Immediate Release,
-21146,@uncf.org,
-21424,@americanrivers.org,
+21336,For Immediate Release,
 21398,,,sv-cookie-management
 *,Click here to,
-22027,Media Contact:~@earthworks.org,
 21992,,,share-tools~news-related
 23282,Related Links~Learn more about,
 25446,third-party tools process personal data,
@@ -136,7 +121,7 @@
 24738,,,newslist
 24759,About IGLTA~The International LGBTQ+ Travel Association is the global leader,
 24887,nonprofit university anchored in San Francisco,
-28098,For Immediate Release~Media contact:,
+28098,For Immediate Release,
 28099,FOR IMMEDIATE RELEASE,
 29031,Read more about,
 26221,,,wcc-modal~wcc-consent-container
@@ -167,7 +152,7 @@
 34318,Your window is closing~Get full access for~Cancel or pause anytime~Already a subscriber~Unlock this story for just~Manage your consent preferences~If you are a resident of~privacy_administration@condenast.com~These cookies~audience measurement cookies~functional cookies~targeted advertising~Skip to main content~See Offers~Want better search results~Sign up for our daily newsletter~Puzzles & Games~comments are not moderated~License this photo~(AP Photo/,,
 34588,,,entry-header
 35431,eBay Inc. (Nasdaq: EBAY) is a global commerce leader,,
-35134,,,submenu~related-articles~contact-popup
+35134,,,submenu~related-articles
 *,,,osano-cm-window
 36812,We process your personal information,
 37687,FOR IMMEDIATE RELEASE,
@@ -190,7 +175,6 @@
 35871,,,detail_profile
 6929,You are now leaving AARP.org~BrandAmp by AARP~AARP Press Team~AARP NEWSLETTERS,
 25884,workflows across the property ecosystem to enable industry professionals,
-18542,Public Relations Contact~Senior Manager Public Relations,
 20000,Get Walmart corporate news delivered to your inbox,
 38455,Last Edited by: LPL Financial,
 18400,Was this content helpful?,
@@ -199,7 +183,7 @@
 14814,No Comments,,
 10291,Tagged with,,
 8145,Last Updated on,,
-10332,,,omc-syst-contacts~text-lockup-large
+10332,,,text-lockup-large
 22231,,,kingster-mega-menu-section-content
 7840,More University news,,card-story
 27358,,,u-nav--v2
@@ -210,7 +194,6 @@
 7576,,,article-date
 25011,,,article-page__hero-publications
 26435,,,cookie-bar
-33725,press@presidentsalliance.org,,
 17479,,,m-wrapper-js-news-article-hero~m-wrapper-js-news-article-list~cmp-wrapper-js-breadcrumb
 37520,"KA MOKU~KE KIA~JOSH GREEN, M.D.~FOR IMMEDIATE RELEASE",Office of the Governor -- News Release,pagetitle
 15123,,| College of the Ozarks,
@@ -220,8 +203,6 @@
 18415,,,module-cookies-notification
 19980,,,cl-outer
 21719,We want to be transparent about the data~Information Our Partners Collect~We use a number partners,,
-31751,General Inquiries and Comments~20 cents (EUR) per call~Aircraft Noise & Noise Abatement~Medical Inquiries (for passengers and employees)~Deputy Press Officer,,
-27292,contact.press@idemia.com,,
 4314,,,article-info
 16491,,,coi-banner__wrapper
 7243,"Direct from the front-line, the official newspaper of the Royal Navy",,
@@ -229,7 +210,7 @@
 25446,,,republish-modal
 23491,,,eu-cookie-compliance-banner~section-banner
 15499,Main Content~Open gallery,,lw_widget_news
-30351,For Immediate Release~Media Contact,,
+30351,For Immediate Release,
 31196,,| Japan Exchange Group,
 27496,,| King & Spalding,
 40531,,| Media Releases | RNZ,
@@ -248,16 +229,11 @@
 *,,,sr-only~visually-hidden
 30043,,,dropdown-menu
 19296,,,ad-mpu
-13256,news@sce.com~Investor Relations: Sam Ramraj~Feinberg/Biros,,accessibility
-15777,(202) 785-6954,,
+13256,,,accessibility
 21107,We use cookies to offer you a great user experience~If your employer is already an APPA member~Apply for Institutional or Business Partner Membership~Use this option if your employer is not currently an APPA member~APPA membership is at an institutional level,,
-5444,Media contact -- ija@indigenousjournalists.org,,
 6214,,,relevanssi_related_post
-23182,614-487-44,,
-14996,202-588-98,,
-25358,media contact,,
 28025,for immediate release,,
-25166,for immediate release~ebramlet,,
+25166,for immediate release,
 24805,Sign up to be the first to hear about how to take action~By completing this form I agree to receive occasional emails,,
 40284,,VIDEO:,
 6513,,,link-purpose-text
