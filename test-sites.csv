@@ -54,7 +54,6 @@
 6274,https://oag.dc.gov/newsroom
 3119,https://ago.nebraska.gov/news
 40470,https://www.kim.senate.gov/press-releases/
-40473,https://www.slotkin.senate.gov/category/press-releases/
 32369,https://ipa.org.au/publications-ipa/media-releases
 3445,https://idahodems.org/news-and-articles/
 30047,https://ecojustice.ca/blog/?filter_by=press
@@ -148,7 +147,6 @@
 255,https://about.usps.com/newsroom/national-releases/
 432,https://www.dhs.gov/news-releases/press-releases?field_news_type_tid=436
 546,https://www.ice.gov/newsroom
-562,https://www.murkowski.senate.gov/press/press-releases
 599,https://www.grassley.senate.gov/news/news-releases
 604,https://www.crapo.senate.gov/media/newsreleases
 606,https://www.durbin.senate.gov/newsroom/press-releases
@@ -693,7 +691,6 @@
 15213,https://www.union.edu/news/stories/all#
 15227,https://www.elon.edu/u/news/special-category/news-releases/
 15228,https://gardner-webb.edu/news/
-15230,http://www.highpoint.edu/blog/category/press-releases/
 15236,http://www.pfeiffer.edu/news
 15237,https://www.queens.edu/blog/category/news/
 15242,https://www.ashland.edu/about/news-center
@@ -1006,7 +1003,6 @@
 19536,https://www.stjude.org/media-resources/news-releases.html
 19537,https://newsnetwork.mayoclinic.org/category/news-releases-2/
 19540,https://www.sei.cmu.edu/news-events/
-19555,https://www.heifer.org/blog
 19558,https://www.oxfam.org/en/press-releases
 19559,https://www.mercycorps.org/press-room/releases
 19564,https://www.actionagainsthunger.org/press-releases/
@@ -1931,7 +1927,6 @@
 40325,https://mcguire.house.gov/media/press-releases
 40327,https://messmer.house.gov/news/documentquery.aspx?DocumentTypeID=27
 40329,https://timmoore.house.gov/media/press-releases
-40330,https://morrison.house.gov/news
 40331,https://olszewski.house.gov/media/press-releases
 40333,https://pou.house.gov/media/press-releases
 40334,https://randall.house.gov/media/press-releases
@@ -2134,7 +2129,6 @@
 23420,https://www.ned.org/category/news/
 17948,https://www.otpp.com/en-ca/about-us/news-and-insights/
 26187,https://www.carl-abrc.ca/news/
-19374,https://chamber.ca/news/
 40458,https://www.fintechcouncil.org/news#press-releases
 13951,https://www.aan.com/PressRoom/Home/Archives?year=2026
 13775,https://nsga.org/news/?cat=nsga-news
@@ -2287,7 +2281,6 @@
 8041,https://www.wcu.edu/stories/posts/index.aspx?tags=News
 10198,https://www.umkc.edu/news/posts/index.html
 14576,https://www.umw.edu/news/
-10305,https://www.valdosta.edu/about/news/
 7990,https://www.newark.rutgers.edu/news
 14657,https://semo.edu/news/list/index.html#
 14574,https://www.odu.edu/news/more-news
@@ -2583,7 +2576,6 @@
 28432,https://group.springernature.com/gp/group/media/press-releases-nmec
 21188,https://www.paho.org/en/news/news-releases
 40826,https://news.un.org/en/news
-7345,https://www.europarl.europa.eu/news/en?minDate=01-01-2025&maxDate=31-12-2026&contentType=placeholder
 16046,https://www.unicef.org/media/press-centre
 16140,https://www.wfp.org/news
 36143,https://www.unfpa.org/news
@@ -2939,7 +2931,6 @@
 25196,https://www.thecha.org/news-media/press-releases
 27823,https://www.transitchicago.com/news/press-releases/
 5165,https://agr.illinois.gov/news.html
-5155,https://dcfs.illinois.gov/news-update.html
 5159,https://idfpr.illinois.gov/news/latestnews.html
 3968,https://www.illinoistreasurer.gov/category/news/
 7111,https://dci.mo.gov/dci-news
@@ -3010,3 +3001,17 @@
 19515,https://afacwa.org/news/
 20064,https://windeurope.org/news/#latest
 30672,https://www.mineralproducts.org/News-CEO-Blog.aspx
+19308,https://www.publicaccountants.org.au/news-advocacy/media-releases
+19334,https://new.gbca.org.au/news/gbca-media-releases/
+25486,https://beeflambnz.com/news/media-releases
+20608,https://ausfpa.com.au/news/media-releases/
+19338,https://www.areea.com.au/news-media/media-center/category/media-releases/
+27785,https://aci.aero/resources/aci-world-newsroom/
+19299,https://newsmediauk.org/Latest/
+30818,https://www.gpca.org.ae/press-releases/
+14013,https://www.afia.org/news/news-release-items/
+24434,https://www.eaa.org/en/eaa/about-eaa/eaa-media-room/news-releases
+20264,https://www.ccamobile.org/press-releases
+20256,https://www.geron.org/News-Events/GSA-News/Press-Room/Press-Releases
+13934,https://www.acm.org/news-release-archives
+17107,https://www.gcsaa.org/who-we-are/media/news-release
