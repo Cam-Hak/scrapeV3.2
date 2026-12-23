@@ -38,16 +38,9 @@ no pagination, no "load more".
 Sites reported for removal on an earlier batch should already be gone. If one is still
 there, leave it out of the build rather than re-confirming it fails.
 
-**Before building, check the site has a lede.** A site with no `leads` row in `agencies`
-cannot build a document and will be skipped at run time:
-
-```python
-from scraper import articles
-conn = articles.connect()
-found = articles.load_agencies(conn, ids)
-conn.close()
-print("no lede:", [i for i in ids if not found.get(i, ("", ""))[1]])
-```
+**Ignore a missing lede.** The local `agencies` table is old, so always assume TNS has the
+lede. A test run without one uses placeholder text, and the site is built, run and judged
+like any other.
 
 ## 2. Build the recipes
 

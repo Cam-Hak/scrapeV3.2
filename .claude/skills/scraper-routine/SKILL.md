@@ -85,17 +85,17 @@ Open the To Remove list. Skip sites already marked removed, and sites already in
 - "Failed N runs in a row" (the system marked it): run `scrape.py --headless --id <ids> --days 300 --max-articles 3`. Working = at least one article parsed (stored or duplicate). Remove it either way: if working, the server is failing on it (why: works here but failing on the server); if not working, it fails here too (why: failed here). Don't try to fix the recipe. If the site has no recipe or isn't in test-sites.csv, hold it and report.
 
 ## 3. To Add
-Open To Add. Work only on sites that are not yet marked (data-do="added"), not already rejected (in the Rejected section), not in group 5698, not already in test-sites.csv, and not listed as `HELD <a_id>` in routine.log from an earlier run. At most 45 per run, top of the list first; leave the rest for the next run and say how many are waiting.
+Open To Add. Work only on sites that are not yet marked (data-do="added"), not already rejected (in the Rejected section), not in group 5698, not already in test-sites.csv, and not listed as `HELD <a_id>` in routine.log from an earlier run (old `no lede locally` holds don't count). At most 45 per run, top of the list first; leave the rest for the next run and say how many are waiting.
 
 First pass, before building:
 - Reject on the address alone: a search-results page (a `/search` path or search, filter or paging parameters in the link), a url with a year in it that will go stale, a blog search page.
-- Hold a site with no lede in the local database (`articles.load_agencies` returns no lede): it can't be checked here. Write `HELD <a_id> no lede locally (<date>)` in routine.log and leave TNS untouched.
+- Never hold or reject a site for having no lede here. The local agencies table is old; always assume TNS has the lede. Build and test the site like any other: a test run without a lede uses placeholder text.
 
 Then run the integrate-sites skill on the rest: append to test-sites.csv, build, scrape with `--days 300 --max-articles 3`, run check_output.py, and read the bodies (start and end of each). The usual cleanup with strip.csv / keywords.csv and hand recipes is fine; verify each rule by replaying it against the stored bodies. Then put each site in exactly one bucket:
 - Clean: articles stored, the article's own headline, the right date, body starts at the first real paragraph, no junk left. Keep it in the program, mark it added, check it landed in M-New (5178).
 - Does not work: the build failed, or it hits a design limit (bot check, page renders nothing, no article list, PDFs, login or paywall, no date anywhere, most posts under 100 words, every post is wire copy the skip rules drop, junk no rule can remove). Reject it: remove it from the program, reject it on To Add, move it to 5698, don't mark it added.
 - Anything else odd, even a slight problem: reject it the same way. Don't argue for adding it. Examples: dates look wrong or a post is dated ahead, mixed content (podcasts, blogs, case studies, events, newsletters, insights), another story's teaser or headline in the body, the same wrong body on every article, headlines cut short or in all capitals, junk at the start or a long tail no rule removes, a listing showing only one or two posts, a url with a year in it, not in English, the address goes to the homepage, releases from other companies, anything that seems sketchy.
-- HOLD only a site you could not check at all (for example its link can't be read, or it has no lede locally). Back it up if it is in the program, take it out of test-sites.csv and recipes.db, leave TNS untouched, and write `HELD <a_id> <problem>` in routine.log.
+- HOLD only a site you could not check at all (for example its link can't be read). Back it up if it is in the program, take it out of test-sites.csv and recipes.db, leave TNS untouched, and write `HELD <a_id> <problem>` in routine.log.
 
 If a build dies part way (exit code 4 after a page timeout), the recipes it saved stay. Rebuild only the sites that still have no recipe.
 
